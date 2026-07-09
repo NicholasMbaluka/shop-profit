@@ -5,12 +5,17 @@ import { createClient } from "@/lib/supabase-browser";
 
 export default function SignOutButton() {
   const router = useRouter();
-  const supabase = createClient();
 
   async function handleSignOut() {
-    await supabase.auth.signOut();
-    router.push("/login");
-    router.refresh();
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      router.push("/login");
+      router.refresh();
+    } catch (error) {
+      console.error("Sign out error:", error);
+      router.push("/login");
+    }
   }
 
   return (

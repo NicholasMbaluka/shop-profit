@@ -8,7 +8,6 @@ import { BigButton } from "@/components/ui";
 
 export default function SignupPage() {
   const router = useRouter();
-  const supabase = createClient();
 
   const [shopName, setShopName] = useState("");
   const [email, setEmail] = useState("");
@@ -22,6 +21,8 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
+      const supabase = createClient();
+
       // 1. Create the auth user
       const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
         email,
